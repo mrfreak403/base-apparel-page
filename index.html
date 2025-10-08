@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- set favicon  -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <!-- import Josefin Sans font from google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- import tailwindcss via CDN  -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              josefin: ['"Josefin Sans"', "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <title>Base Apparel</title>
+  </head>
+  <body
+    class="font-josefin flex items-center justify-center min-h-screen bg-pink-50"
+  >
+    <main class="flex flex-col md:flex-row md:max-w-6xl shadow-2xl">
+      <div class="md:hidden p-8 bg-white w-full">
+        <img src="./images/logo.svg" alt="logo" />
+      </div>
+      <div class="md:order-2 md:w-2/5">
+        <img
+          src="./images/hero-mobile.jpg"
+          alt="hero-mobile"
+          class="md:hidden w-full"
+        />
+        <img
+          src="./images/hero-desktop.jpg"
+          alt="hero-desktop"
+          class="hidden md:block h-full w-full object-cover"
+        />
+      </div>
+
+      <div
+        class="p-8 md:order-1 md:w-3/5 md:p-16 md:bg-[url('./images/bg-pattern-desktop.svg')] bg-no-repeat bg-center bg-cover"
+      >
+        <div class="mb-10 hidden md:block">
+          <img src="./images/logo.svg" alt="logo" />
+        </div>
+        <div class="text-center md:text-left pt-10 md:pt-0">
+          <div
+            class="text-5xl md:text-6xl tracking-[.25em] text-gray-800 uppercase"
+          >
+            <p class="text-pink-400/80 font-light">We're</p>
+            <p class="font-semibold">coming</p>
+            <p class="font-semibold">soon</p>
+          </div>
+          <p
+            class="text-base p-3 text-pink-400/80 max-w-[28em] mx-auto md:mx-0 md:px-0 md:py-6 md:leading-relaxed"
+          >
+            Hello fellow shoppers! We're currently building our new fashion
+            store. Add your email below to stay up-to-date with announcements
+            and our launch deals.
+          </p>
+          <form
+            action=""
+            class="relative max-w-[28em] mx-auto md:mx-0 mt-4"
+            id="form"
+            novalidate
+          >
+            <label for="email" class="sr-only">Email Address</label>
+            <input
+              type="email"
+              name="email"
+              id="email"
+              placeholder="Email Address"
+              class="w-full border-2 border-pink-400/40 rounded-full py-3 pl-6 pr-28 placeholder:text-pink-400/60 focus:outline-none focus:border-pink-400/80"
+              required
+            />
+            <img
+              src="./images/icon-error.svg"
+              alt="error-icon"
+              class="absolute right-24 top-3 hidden"
+              id="error-icon"
+            />
+            <button
+              type="submit"
+              class="absolute right-0 top-0 h-full px-8 rounded-full bg-gradient-to-r from-pink-300 to-pink-400 shadow-lg shadow-pink-200 hover:from-pink-200 hover:to-pink-300 hover:shadow-xl transition-all duration-300"
+            >
+              <img src="./images/icon-arrow.svg" alt="icon-arrow" />
+            </button>
+            <p class="text-red-500 text-sm mt-2 ml-6 hidden" id="error-message">
+              Please provide a valid email
+            </p>
+          </form>
+        </div>
+      </div>
+    </main>
+    <script src="index.js"></script>
+  </body>
+</html>
